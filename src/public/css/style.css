@@ -57,6 +57,24 @@
 
 body { transition: background 0.3s, color 0.3s; }
 
+/* Fondo de dibujos de cocina, muy suave, que toma el color del tema */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--lila);
+  opacity: var(--fondo-opacidad);
+  -webkit-mask: url('/img/fondo.svg') repeat;
+  mask: url('/img/fondo.svg') repeat;
+  -webkit-mask-size: 320px;
+  mask-size: 320px;
+}
+
+:root { --fondo-opacidad: 0.13; }
+:root[data-tema="oscuro"] { --fondo-opacidad: 0.15; }
+
 /* Botón para cambiar de tema */
 .tema-boton {
   background: rgba(255, 255, 255, 0.15);
