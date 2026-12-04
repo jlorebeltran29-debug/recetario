@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetario</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/img/libro-de-cocina.ico">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <section class="hero">
+        <h2>Las recetas de los cuadernos</h2>
+        <p>Guarda y comparte los sabores de casa</p>
+        <a class="button" href="/recetas">Ver Recetas</a>
+    </section>
+
+    <% const iconos = {
+        'Postres': '🍰',
+        'Comida de mar': '🦐',
+        'Sopas y caldos': '🍲',
+        'Carnes': '🥩',
+        'Pollo y aves': '🍗',
+        'Vegetarianas': '🥗',
+        'Desayunos': '🍳',
+        'Bebidas': '🥤',
+        'Pan y masas': '🥖',
+        'Otros': '🍽️'
+    } %>
+
+    <main>
+        <% if (categorias.length > 0) { %>
+            <h2>Explora por categoría</h2>
+            <div class="categorias">
+                <% categorias.forEach((categoria) => { %>
+                    <a class="categoria-tarjeta" href="/recetas?categoria=<%= categoria.id %>">
+                        <span class="categoria-icono"><%= iconos[categoria.nombre] || '🍽️' %></span>
+                        <span class="categoria-nombre"><%= categoria.nombre %></span>
+                        <span class="categoria-total"><%= categoria.total %> <%= Number(categoria.total) === 1 ? 'receta' : 'recetas' %></span>
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <h2 class="subtitulo">Recetas Recientes</h2>
+
+        <div class="grilla">
+            <% recetas.forEach((receta) => { %>
+                <article class="tarjeta">
+                    <div class="foto">
+                        <% if (receta.foto) { %>
+                            <img src="<%= receta.foto %>" alt="<%= receta.titulo %>">
+                        <% } else { %>🍲<% } %>
+                    </div>
+                    <div class="contenido">
+                        <% if (receta.categoria) { %>
+                            <span class="etiqueta"><%= receta.categoria %></span>
+                        <% } %>
+                        <h3><%= receta.titulo %></h3>
+                        <p><%= receta.descripcion %></p>
+                        <p class="autor">Por <%= receta.autor %></p>
+                        <a class="button" href="/detalle/<%= receta.id %>">Ver receta</a>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

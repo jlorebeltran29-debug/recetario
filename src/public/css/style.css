@@ -1,0 +1,634 @@
+/* ============================================================
+   De Cuaderno en Cuaderno - Hoja de estilos
+   ============================================================ */
+
+/* ----- Variables ----- */
+:root {
+--fuente-titulos: "Pompiere", sans-serif;
+--fuente-texto: "Pompiere", sans-serif;
+
+  --lila: #7c5cbf;
+  --lila-oscuro: #5b3f99;
+  --lila-claro: #ece6f8;
+  --fondo: #faf8fd;
+  --crema: #fffaf2;
+  --texto: #2b2340;
+  --tarjeta: #ffffff;
+  --borde: #ddd3f0;
+  --acento: #e8a87c;
+  --sombra: 0 4px 14px rgba(91, 63, 153, 0.12);
+}
+
+/* ----- Base ----- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1.05rem;
+  background: var(--crema);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+}
+
+a { color: var(--lila-oscuro); }
+img { max-width: 100%; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+main > h2 {
+  display: inline-block;
+  font-size: 2.3rem;
+  color: var(--lila-oscuro);
+  padding-bottom: 0.1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 4px solid var(--acento);
+}
+
+/* ----- Encabezado y menú ----- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, var(--lila-oscuro), var(--lila));
+  color: white;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 { font-size: 2.2rem; }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+nav a:hover { background: rgba(255, 255, 255, 0.22); }
+
+.saludo {
+  color: white;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ----- Portada tipo hoja de cuaderno ----- */
+.hero {
+  text-align: center;
+  padding: 4.5rem 1.5rem;
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(90deg, transparent 69px, #f0b6c1 70px, #f0b6c1 72px, transparent 73px),
+    repeating-linear-gradient(transparent, transparent 31px, #e6def5 32px);
+  border-bottom: 4px solid var(--lila);
+}
+
+.hero h2 {
+  font-size: 3.2rem;
+  color: var(--lila-oscuro);
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero .button {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  padding: 0.7rem 2rem;
+}
+
+/* ----- Botones ----- */
+a.button,
+button.button {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  background: var(--lila);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lila-oscuro);
+  transition: transform 0.15s, background 0.2s;
+}
+
+a.button:hover,
+button.button:hover {
+  background: var(--lila-oscuro);
+  transform: translateY(-2px);
+}
+
+.button.rechazar { background: #b34a5e; box-shadow: 0 3px 0 #8f3a4a; }
+.button.rechazar:hover { background: #8f3a4a; }
+
+/* ----- Tarjetas de recetas ----- */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: var(--tarjeta);
+  border-top: 5px solid var(--lila);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  animation: aparecer 0.5s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(91, 63, 153, 0.18);
+}
+
+.tarjeta .foto {
+  background: var(--lila-claro);
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  overflow: hidden;
+}
+
+.tarjeta .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta .contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.2rem;
+}
+
+.tarjeta h3 {
+  font-size: 1.8rem;
+  color: var(--lila-oscuro);
+  margin-bottom: 0.3rem;
+}
+
+.tarjeta .autor { font-size: 0.95rem; color: var(--lila); }
+.tarjeta .autor::before { content: '✍ '; }
+
+.tarjeta .contenido .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* ----- Detalle de una receta (hoja de cuaderno) ----- */
+.detalle {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    #e6def5 32px
+  );
+  border: 1px solid var(--borde);
+  border-left: 6px double #d9a5b3;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.detalle .foto-grande {
+  background: var(--lila-claro);
+  height: 220px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.detalle .foto-grande img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detalle h2 { font-size: 2.3rem; margin-bottom: 0.3rem; }
+.detalle h3 { font-size: 1.6rem; margin-top: 1.2rem; color: var(--lila-oscuro); }
+.detalle .autor { color: var(--lila); font-size: 0.95rem; }
+.detalle ul { margin: 0.5rem 0 0 1.5rem; }
+.detalle form { margin: 1rem 0 0.5rem; }
+
+/* ----- Formularios ----- */
+.formulario {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--tarjeta);
+  border-top: 5px solid var(--lila);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+.formulario h2 { margin-bottom: 1rem; color: var(--lila-oscuro); }
+
+.formulario label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.3rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+.formulario textarea { min-height: 90px; resize: vertical; }
+
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--lila);
+  box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.2);
+}
+
+.formulario button {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.7rem;
+  background: var(--lila);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--lila-oscuro);
+  transition: transform 0.15s, background 0.2s;
+}
+
+.formulario button:hover {
+  background: var(--lila-oscuro);
+  transform: translateY(-2px);
+}
+
+.formulario .enlace {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ----- Avisos ----- */
+.aviso {
+  background: #fdecef;
+  color: #a03050;
+  border: 1px solid #f3c1cc;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.exito {
+  background: #eaf7ee;
+  color: #2e6b45;
+  border: 1px solid #b9e0c6;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* ----- Panel de administrador ----- */
+.conteos {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 2rem;
+}
+
+.pendiente {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.pendiente h4 { font-size: 1.5rem; color: var(--lila-oscuro); }
+
+.acciones {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.acciones form { margin: 0; }
+
+/* ----- Pie de página ----- */
+footer {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--lila-oscuro);
+  color: #e9e1f7;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ----- Tablet ----- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grilla { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ----- Celular ----- */
+@media (max-width: 768px) {
+  header {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.8rem 1rem;
+  }
+
+  header h1 { font-size: 1.8rem; }
+
+  nav { gap: 0.4rem 0.6rem; margin-top: 0.4rem; }
+  nav a, .saludo { font-size: 1.1rem; }
+
+  .hero {
+    padding: 2.5rem 1rem;
+    background-image: repeating-linear-gradient(transparent, transparent 31px, #e6def5 32px);
+  }
+
+  .hero h2 { font-size: 2.2rem; }
+
+  main { padding: 1.2rem 1rem; }
+  main > h2 { font-size: 1.9rem; }
+
+  .grilla { grid-template-columns: 1fr; }
+
+  .detalle { padding: 1rem; }
+  .detalle .foto-grande { height: 180px; }
+
+  .formulario { padding: 1rem; }
+
+  .acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .acciones .button,
+  .acciones button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ----- Celulares muy pequeños ----- */
+@media (max-width: 480px) {
+  header h1 { font-size: 1.5rem; }
+  .hero h2 { font-size: 1.8rem; }
+}
+
+/* ===== Ajuste de tamaños para la fuente Pompiere ===== */
+body { font-size: 1.3rem; }
+
+/* Encabezado y menú */
+header h1 { font-size: 2.8rem; }
+
+nav a,
+.saludo { font-size: 1.5rem; }
+
+/* Portada */
+.hero h2 { font-size: 3.8rem; }
+.hero p { font-size: 1.7rem; }
+.hero .button { font-size: 1.5rem; }
+
+/* Títulos de sección */
+main > h2 { font-size: 2.8rem; }
+
+/* Tarjetas */
+.tarjeta h3 { font-size: 2.2rem; }
+.tarjeta p { font-size: 1.3rem; }
+.tarjeta .autor { font-size: 1.2rem; }
+
+/* Botones */
+a.button,
+button.button { font-size: 1.35rem; }
+
+/* Detalle de la receta */
+.detalle h2 { font-size: 2.8rem; }
+.detalle h3 { font-size: 2rem; }
+.detalle p,
+.detalle li { font-size: 1.4rem; }
+.detalle .autor { font-size: 1.2rem; }
+
+/* Formularios */
+.formulario h2 { font-size: 2.2rem; }
+.formulario label { font-size: 1.35rem; }
+.formulario input,
+.formulario textarea { font-size: 1.25rem; }
+.formulario button { font-size: 1.4rem; }
+.formulario .enlace { font-size: 1.2rem; }
+
+/* Avisos y panel de administrador */
+.aviso,
+.exito { font-size: 1.2rem; }
+.pendiente h4 { font-size: 1.8rem; }
+.pendiente p { font-size: 1.25rem; }
+
+/* Pie de página */
+footer { font-size: 1.25rem; }
+
+/* Celular: un poco más contenido para que el menú no se desborde */
+@media (max-width: 768px) {
+  header h1 { font-size: 2.2rem; }
+  nav a,
+  .saludo { font-size: 1.3rem; }
+  .hero h2 { font-size: 2.6rem; }
+  .hero p { font-size: 1.4rem; }
+  main > h2 { font-size: 2.2rem; }
+  .tarjeta h3 { font-size: 2rem; }
+}
+
+.button.eliminar { background: #6b2e3a; box-shadow: 0 3px 0 #4a1f28; }
+.button.eliminar:hover { background: #4a1f28; }
+
+main > h3 {
+  font-size: 2rem;
+  color: var(--lila-oscuro);
+  margin: 2rem 0 1rem;
+}
+
+.detalle .acciones { margin: 1.2rem 0 0.8rem; }
+
+.formulario select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.3rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+.formulario select:focus {
+  outline: none;
+  border-color: var(--lila);
+  box-shadow: 0 0 0 3px rgba(124, 92, 191, 0.2);
+}
+
+/* Etiqueta de categoría */
+.etiqueta {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--acento);
+  color: #4a2c12;
+  padding: 0.05rem 0.9rem;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.detalle .etiqueta { margin-top: 0.3rem; }
+
+/* ===== Categorías ===== */
+
+/* Botones de filtro en Recetas */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.filtros a {
+  padding: 0.3rem 1.1rem;
+  background: var(--tarjeta);
+  color: var(--lila-oscuro);
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 1.3rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.filtros a:hover {
+  background: var(--lila-claro);
+  border-color: var(--lila);
+}
+
+.filtros a.activo {
+  background: var(--lila);
+  border-color: var(--lila);
+  color: #fff;
+}
+
+/* Bloque "Explora por categoría" en el inicio */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.categoria-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 1.1rem 0.8rem;
+  background: var(--tarjeta);
+  border-bottom: 5px solid var(--acento);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  text-decoration: none;
+  color: var(--texto);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categoria-tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(91, 63, 153, 0.18);
+}
+
+.categoria-icono { font-size: 2.6rem; line-height: 1.1; }
+.categoria-nombre { font-size: 1.6rem; color: var(--lila-oscuro); }
+.categoria-total { font-size: 1.15rem; color: var(--lila); }
+
+main > h2.subtitulo { margin-top: 0.5rem; }
+
+@media (max-width: 768px) {
+  .categorias { grid-template-columns: repeat(2, 1fr); }
+  .filtros a { font-size: 1.2rem; }
+}
+
+/* Cambiar categoría en el panel */
+.cambiar-categoria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+.cambiar-categoria select {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.25rem;
+  background: #fff;
+}
+
+.cambiar-categoria .button {
+  padding: 0.35rem 1.2rem;
+  font-size: 1.2rem;
+}

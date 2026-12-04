@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subir receta</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/img/libro-de-cocina.ico">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <form class="formulario" action="/subir" method="POST" enctype="multipart/form-data">
+            <h2>Subir una receta</h2>
+
+            <% if (mensaje) { %>
+                <p class="<%= exito ? 'exito' : 'aviso' %>"><%= mensaje %></p>
+            <% } %>
+
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" required>
+
+            <label for="categoria_id">Categoría</label>
+            <select id="categoria_id" name="categoria_id" required>
+                <option value="">Elige una categoría</option>
+                <% categorias.forEach((categoria) => { %>
+                    <option value="<%= categoria.id %>"><%= categoria.nombre %></option>
+                <% }) %>
+            </select>
+
+            <label for="descripcion">Descripción corta</label>
+            <input type="text" id="descripcion" name="descripcion" required>
+
+            <label for="ingredientes">Ingredientes (separados por comas)</label>
+            <textarea id="ingredientes" name="ingredientes" required></textarea>
+
+            <label for="pasos">Preparación</label>
+            <textarea id="pasos" name="pasos" required></textarea>
+
+            <label for="foto">Foto (opcional, máximo 3 MB)</label>
+            <input type="file" id="foto" name="foto" accept="image/jpeg,image/png,image/webp">
+
+            <button type="submit">Enviar receta</button>
+        </form>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

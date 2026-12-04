@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title_detalle %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/img/libro-de-cocina.ico">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <div class="detalle">
+            <div class="foto-grande">
+                <% if (receta.foto) { %>
+                    <img src="<%= receta.foto %>" alt="<%= receta.titulo %>">
+                <% } else { %>🍲<% } %>
+            </div>
+
+            <% if (receta.categoria) { %>
+                <span class="etiqueta"><%= receta.categoria %></span>
+            <% } %>
+
+            <h2><%= receta.titulo %></h2>
+            <p class="autor">Por <%= receta.autor %></p>
+            <p><%= receta.descripcion %></p>
+
+            <h3>Ingredientes</h3>
+            <ul>
+                <% receta.ingredientes.split(',').forEach((ingrediente) => { %>
+                    <li><%= ingrediente.trim() %></li>
+                <% }) %>
+            </ul>
+
+            <h3>Preparacion</h3>
+            <p><%= receta.pasos %></p>
+
+            <div class="acciones">
+                <% if (usuario) { %>
+                    <% if (guardada) { %>
+                        <form action="/quitar/<%= receta.id %>" method="POST">
+                            <button class="button" type="submit">Quitar de guardadas</button>
+                        </form>
+                    <% } else { %>
+                        <form action="/guardar/<%= receta.id %>" method="POST">
+                            <button class="button" type="submit">Guardar receta</button>
+                        </form>
+                    <% } %>
+                <% } else { %>
+                    <p><a href="/login">Inicia sesión</a> para guardar esta receta.</p>
+                <% } %>
+
+                <% if (usuario && usuario.rol === 'admin') { %>
+                    <form action="/admin/eliminar/<%= receta.id %>" method="POST"
+                        onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
+                        <button class="button eliminar" type="submit">Eliminar receta</button>
+                    </form>
+                <% } %>
+            </div>
+
+            <a href="/recetas">Volver a las Recetas</a>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

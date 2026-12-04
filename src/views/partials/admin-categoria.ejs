@@ -1,0 +1,12 @@
+<form class="cambiar-categoria" action="/admin/categoria/<%= receta.id %>" method="POST">
+    <select name="categoria_id" aria-label="Categoría de <%= receta.titulo %>">
+        <option value="" <%= !receta.categoria_id ? 'selected' : '' %>>Sin categoría</option>
+        <% categorias.forEach((categoria) => { %>
+            <option value="<%= categoria.id %>"
+                <%= receta.categoria_id === categoria.id ? 'selected' : '' %>>
+                <%= categoria.nombre %>
+            </option>
+        <% }) %>
+    </select>
+    <button class="button" type="submit">Cambiar</button>
+</form>

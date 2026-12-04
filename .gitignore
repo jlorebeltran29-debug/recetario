@@ -1,0 +1,15 @@
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Claves y contraseñas: nunca se suben
+.env
+
+# Fotos que suben los usuarios
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/img/libro-de-cocina.ico">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <h2><%= categoriaActual ? categoriaActual.nombre : 'Todas las recetas' %></h2>
+
+        <div class="filtros">
+            <a href="/recetas" class="<%= categoriaActual ? '' : 'activo' %>">Todas</a>
+            <% categorias.forEach((categoria) => { %>
+                <a href="/recetas?categoria=<%= categoria.id %>"
+                   class="<%= categoriaActual && categoriaActual.id === categoria.id ? 'activo' : '' %>">
+                    <%= categoria.nombre %> (<%= categoria.total %>)
+                </a>
+            <% }) %>
+        </div>
+
+        <% if (recetas.length === 0) { %>
+            <p>No hay recetas en esta categoría todavía. <a href="/recetas">Ver todas las recetas</a>.</p>
+        <% } else { %>
+            <div class="grilla">
+                <% recetas.forEach((receta) => { %>
+                    <article class="tarjeta">
+                        <div class="foto">
+                            <% if (receta.foto) { %>
+                                <img src="<%= receta.foto %>" alt="<%= receta.titulo %>">
+                            <% } else { %>🍲<% } %>
+                        </div>
+                        <div class="contenido">
+                            <% if (receta.categoria) { %>
+                                <span class="etiqueta"><%= receta.categoria %></span>
+                            <% } %>
+                            <h3><%= receta.titulo %></h3>
+                            <p><%= receta.descripcion %></p>
+                            <p class="autor">Por <%= receta.autor %></p>
+                            <a class="button" href="/detalle/<%= receta.id %>">Ver receta</a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
