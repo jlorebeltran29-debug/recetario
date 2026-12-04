@@ -17,6 +17,62 @@
   --borde: #ddd3f0;
   --acento: #e8a87c;
   --sombra: 0 4px 14px rgba(91, 63, 153, 0.12);
+
+  --titulos: var(--lila-oscuro); /* color de títulos y enlaces */
+  --papel: #fffdf8;              /* hoja de cuaderno */
+  --renglon: #e6def5;            /* líneas de la hoja */
+  --campo: #ffffff;              /* fondo de inputs y selects */
+  --aviso-fondo: #fdecef;
+  --aviso-texto: #a03050;
+  --aviso-borde: #f3c1cc;
+  --exito-fondo: #eaf7ee;
+  --exito-texto: #2e6b45;
+  --exito-borde: #b9e0c6;
+  color-scheme: light;
+}
+
+/* ----- Tema oscuro ----- */
+:root[data-tema="oscuro"] {
+  --lila: #9479d6;
+  --lila-claro: #2e2640;
+  --fondo: #16121e;
+  --crema: #16121e;
+  --texto: #e8e2f4;
+  --tarjeta: #221c2e;
+  --borde: #3b3252;
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+  --titulos: #c9b8f5;
+  --papel: #1d1828;
+  --renglon: #2c2540;
+  --campo: #2a2338;
+  --aviso-fondo: #3a1d27;
+  --aviso-texto: #f3a9bb;
+  --aviso-borde: #6b2e3e;
+  --exito-fondo: #1a3324;
+  --exito-texto: #9fdcb4;
+  --exito-borde: #2e5a3e;
+  color-scheme: dark;
+}
+
+body { transition: background 0.3s, color 0.3s; }
+
+/* Botón para cambiar de tema */
+.tema-boton {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 999px;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tema-boton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(-15deg);
 }
 
 /* ----- Base ----- */
@@ -35,7 +91,7 @@ h1, h2, h3, h4 {
   font-weight: 400;
 }
 
-a { color: var(--lila-oscuro); }
+a { color: var(--titulos); }
 img { max-width: 100%; }
 
 main {
@@ -47,7 +103,7 @@ main {
 main > h2 {
   display: inline-block;
   font-size: 2.3rem;
-  color: var(--lila-oscuro);
+  color: var(--titulos);
   padding-bottom: 0.1rem;
   margin-bottom: 1.5rem;
   border-bottom: 4px solid var(--acento);
@@ -99,16 +155,16 @@ nav a:hover { background: rgba(255, 255, 255, 0.22); }
 .hero {
   text-align: center;
   padding: 4.5rem 1.5rem;
-  background-color: #fffdf8;
+  background-color: var(--papel);
   background-image:
     linear-gradient(90deg, transparent 69px, #f0b6c1 70px, #f0b6c1 72px, transparent 73px),
-    repeating-linear-gradient(transparent, transparent 31px, #e6def5 32px);
+    repeating-linear-gradient(transparent, transparent 31px, var(--renglon) 32px);
   border-bottom: 4px solid var(--lila);
 }
 
 .hero h2 {
   font-size: 3.2rem;
-  color: var(--lila-oscuro);
+  color: var(--titulos);
   margin-bottom: 0.5rem;
 }
 
@@ -203,7 +259,7 @@ button.button:hover {
 
 .tarjeta h3 {
   font-size: 1.8rem;
-  color: var(--lila-oscuro);
+  color: var(--titulos);
   margin-bottom: 0.3rem;
 }
 
@@ -220,11 +276,11 @@ button.button:hover {
   max-width: 750px;
   margin: 0 auto;
   padding: 1.5rem;
-  background-color: #fffdf8;
+  background-color: var(--papel);
   background-image: repeating-linear-gradient(
     transparent,
     transparent 31px,
-    #e6def5 32px
+    var(--renglon) 32px
   );
   border: 1px solid var(--borde);
   border-left: 6px double #d9a5b3;
@@ -251,7 +307,7 @@ button.button:hover {
 }
 
 .detalle h2 { font-size: 2.3rem; margin-bottom: 0.3rem; }
-.detalle h3 { font-size: 1.6rem; margin-top: 1.2rem; color: var(--lila-oscuro); }
+.detalle h3 { font-size: 1.6rem; margin-top: 1.2rem; color: var(--titulos); }
 .detalle .autor { color: var(--lila); font-size: 0.95rem; }
 .detalle ul { margin: 0.5rem 0 0 1.5rem; }
 .detalle form { margin: 1rem 0 0.5rem; }
@@ -267,7 +323,7 @@ button.button:hover {
   box-shadow: var(--sombra);
 }
 
-.formulario h2 { margin-bottom: 1rem; color: var(--lila-oscuro); }
+.formulario h2 { margin-bottom: 1rem; color: var(--titulos); }
 
 .formulario label {
   display: block;
@@ -284,7 +340,8 @@ button.button:hover {
   border-radius: 8px;
   font-size: 1rem;
   font-family: inherit;
-  background: #fff;
+  background: var(--campo);
+  color: var(--texto);
 }
 
 .formulario textarea { min-height: 90px; resize: vertical; }
@@ -324,9 +381,9 @@ button.button:hover {
 
 /* ----- Avisos ----- */
 .aviso {
-  background: #fdecef;
-  color: #a03050;
-  border: 1px solid #f3c1cc;
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  border: 1px solid var(--aviso-borde);
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
   margin-bottom: 0.5rem;
@@ -334,9 +391,9 @@ button.button:hover {
 }
 
 .exito {
-  background: #eaf7ee;
-  color: #2e6b45;
-  border: 1px solid #b9e0c6;
+  background: var(--exito-fondo);
+  color: var(--exito-texto);
+  border: 1px solid var(--exito-borde);
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
   margin-bottom: 0.5rem;
@@ -359,7 +416,7 @@ button.button:hover {
   margin-bottom: 1rem;
 }
 
-.pendiente h4 { font-size: 1.5rem; color: var(--lila-oscuro); }
+.pendiente h4 { font-size: 1.5rem; color: var(--titulos); }
 
 .acciones {
   display: flex;
@@ -402,7 +459,7 @@ footer {
 
   .hero {
     padding: 2.5rem 1rem;
-    background-image: repeating-linear-gradient(transparent, transparent 31px, #e6def5 32px);
+    background-image: repeating-linear-gradient(transparent, transparent 31px, var(--renglon) 32px);
   }
 
   .hero h2 { font-size: 2.2rem; }
@@ -501,7 +558,7 @@ footer { font-size: 1.25rem; }
 
 main > h3 {
   font-size: 2rem;
-  color: var(--lila-oscuro);
+  color: var(--titulos);
   margin: 2rem 0 1rem;
 }
 
@@ -515,7 +572,8 @@ main > h3 {
   border-radius: 8px;
   font-size: 1.25rem;
   font-family: inherit;
-  background: #fff;
+  background: var(--campo);
+  color: var(--texto);
 }
 
 .formulario select:focus {
@@ -551,7 +609,7 @@ main > h3 {
 .filtros a {
   padding: 0.3rem 1.1rem;
   background: var(--tarjeta);
-  color: var(--lila-oscuro);
+  color: var(--titulos);
   border: 2px solid var(--borde);
   border-radius: 999px;
   text-decoration: none;
@@ -600,7 +658,7 @@ main > h3 {
 }
 
 .categoria-icono { font-size: 2.6rem; line-height: 1.1; }
-.categoria-nombre { font-size: 1.6rem; color: var(--lila-oscuro); }
+.categoria-nombre { font-size: 1.6rem; color: var(--titulos); }
 .categoria-total { font-size: 1.15rem; color: var(--lila); }
 
 main > h2.subtitulo { margin-top: 0.5rem; }
@@ -625,7 +683,8 @@ main > h2.subtitulo { margin-top: 0.5rem; }
   border-radius: 8px;
   font-family: inherit;
   font-size: 1.25rem;
-  background: #fff;
+  background: var(--campo);
+  color: var(--texto);
 }
 
 .cambiar-categoria .button {

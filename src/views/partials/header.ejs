@@ -1,3 +1,11 @@
+<script>
+    // Aplica el tema guardado (o el del dispositivo) antes de pintar la página
+    (function () {
+        var guardado = localStorage.getItem('tema')
+        var oscuro = guardado ? guardado === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro'
+    })()
+</script>
 <header>
     <link href="https://fonts.googleapis.com/css2?family=Pompiere&display=swap" rel="stylesheet">
     <h1> De Cuaderno en Cuaderno </h1>
@@ -21,5 +29,29 @@
             <a href="/login">Iniciar Sesion</a>
             <a href="/registro">Registrarse</a>
         <% } %>
+
+        <button type="button" class="tema-boton" id="tema-boton"></button>
     </nav>
 </header>
+<script>
+    // Botón para cambiar entre tema claro y oscuro
+    (function () {
+        var boton = document.getElementById('tema-boton')
+
+        function pintarBoton() {
+            var oscuro = document.documentElement.dataset.tema === 'oscuro'
+            boton.textContent = oscuro ? '☀️' : '🌙'
+            boton.title = oscuro ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'
+            boton.setAttribute('aria-label', boton.title)
+        }
+
+        boton.addEventListener('click', function () {
+            var nuevo = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'
+            document.documentElement.dataset.tema = nuevo
+            localStorage.setItem('tema', nuevo)
+            pintarBoton()
+        })
+
+        pintarBoton()
+    })()
+</script>
