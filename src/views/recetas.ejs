@@ -17,7 +17,7 @@
             <a href="/recetas" class="<%= categoriaActual ? '' : 'activo' %>">Todas</a>
             <% categorias.forEach((categoria) => { %>
                 <a href="/recetas?categoria=<%= categoria.id %>"
-                   class="<%= categoriaActual && categoriaActual.id === categoria.id ? 'activo' : '' %>">
+                    class="<%= categoriaActual && categoriaActual.id === categoria.id ? 'activo' : '' %>">
                     <%= categoria.nombre %> (<%= categoria.total %>)
                 </a>
             <% }) %>

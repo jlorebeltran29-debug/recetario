@@ -1,5 +1,4 @@
 -- Estructura de la base de datos del recetario
--- Ejecutar en una base vacía (por ejemplo: CREATE DATABASE recetario; USE recetario;)
 
 CREATE TABLE IF NOT EXISTS `usuarios` (
   `id` int NOT NULL AUTO_INCREMENT,
