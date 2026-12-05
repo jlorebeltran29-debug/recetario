@@ -32,6 +32,7 @@
     <main>
         <% if (categorias.length > 0) { %>
             <h2>Explora por categoría</h2>
+            
             <div class="categorias">
                 <% categorias.forEach((categoria) => { %>
                     <a class="categoria-tarjeta" href="/recetas?categoria=<%= categoria.id %>">
@@ -48,11 +49,13 @@
         <div class="grilla">
             <% recetas.forEach((receta) => { %>
                 <article class="tarjeta">
+
                     <div class="foto">
                         <% if (receta.foto) { %>
                             <img src="<%= receta.foto %>" alt="<%= receta.titulo %>">
                         <% } else { %>🍲<% } %>
                     </div>
+
                     <div class="contenido">
                         <% if (receta.categoria) { %>
                             <span class="etiqueta"><%= receta.categoria %></span>

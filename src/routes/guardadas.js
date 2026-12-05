@@ -13,8 +13,7 @@ function requiereLogin(req, res, next) {
 router.get('/guardadas', requiereLogin, async (req, res) => {
     try {
         const [recetas] = await pool.query(
-            `SELECT r.id, r.titulo, r.descripcion, r.foto, u.nombre AS autor,
-                    c.id AS categoria_id, c.nombre AS categoria
+            `SELECT r.id, r.titulo, r.descripcion, r.foto, u.nombre AS autor, c.id AS categoria_id, c.nombre AS categoria
             FROM guardadas g
             JOIN recetas r ON r.id = g.receta_id
             JOIN usuarios u ON u.id = r.usuario_id

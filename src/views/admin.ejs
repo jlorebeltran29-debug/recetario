@@ -30,6 +30,7 @@
                 <p><%= receta.descripcion %></p>
                 <p class="autor">Enviada por <%= receta.autor %></p>
                 <%- include('partials/admin-categoria', { receta, categorias }) %>
+
                 <div class="acciones">
                     <a class="button" href="/detalle/<%= receta.id %>">Ver receta</a>
                     <form action="/admin/aprobar/<%= receta.id %>" method="POST">
@@ -39,7 +40,7 @@
                         <button class="button rechazar" type="submit">Rechazar</button>
                     </form>
                     <form action="/admin/eliminar/<%= receta.id %>" method="POST"
-                          onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
+                        onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
                         <button class="button eliminar" type="submit">Eliminar</button>
                     </form>
                 </div>
@@ -56,10 +57,11 @@
                 <h4><%= receta.titulo %></h4>
                 <p class="autor">Por <%= receta.autor %></p>
                 <%- include('partials/admin-categoria', { receta, categorias }) %>
+
                 <div class="acciones">
                     <a class="button" href="/detalle/<%= receta.id %>">Ver receta</a>
                     <form action="/admin/eliminar/<%= receta.id %>" method="POST"
-                          onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
+                        onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
                         <button class="button eliminar" type="submit">Eliminar</button>
                     </form>
                 </div>
@@ -76,13 +78,14 @@
                 <h4><%= receta.titulo %></h4>
                 <p class="autor">Enviada por <%= receta.autor %></p>
                 <%- include('partials/admin-categoria', { receta, categorias }) %>
+                
                 <div class="acciones">
                     <a class="button" href="/detalle/<%= receta.id %>">Ver receta</a>
                     <form action="/admin/aprobar/<%= receta.id %>" method="POST">
                         <button class="button" type="submit">Aprobar</button>
                     </form>
                     <form action="/admin/eliminar/<%= receta.id %>" method="POST"
-                          onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
+                        onsubmit="return confirm('¿Eliminar esta receta? No se puede deshacer.');">
                         <button class="button eliminar" type="submit">Eliminar</button>
                     </form>
                 </div>

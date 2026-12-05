@@ -39,10 +39,12 @@
             <div class="acciones">
                 <% if (usuario) { %>
                     <% if (guardada) { %>
+                        
                         <form action="/quitar/<%= receta.id %>" method="POST">
                             <button class="button" type="submit">Quitar de guardadas</button>
                         </form>
                     <% } else { %>
+
                         <form action="/guardar/<%= receta.id %>" method="POST">
                             <button class="button" type="submit">Guardar receta</button>
                         </form>

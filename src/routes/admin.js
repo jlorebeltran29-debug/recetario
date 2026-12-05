@@ -103,7 +103,7 @@ router.post('/admin/categoria/:id', requiereAdmin, async (req, res) => {
     }
 });
 
-// Eliminar una receta (y su foto)
+// Eliminar una receta
 router.post('/admin/eliminar/:id', requiereAdmin, async (req, res) => {
     try {
         const [filas] = await pool.query(

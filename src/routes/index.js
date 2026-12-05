@@ -8,10 +8,10 @@ const router = Router()
 async function cargarCategoriasConRecetas() {
   const [categorias] = await pool.query(
     `SELECT c.id, c.nombre, COUNT(r.id) AS total
-     FROM categorias c
-     LEFT JOIN recetas r ON r.categoria_id = c.id AND r.estado = 'aprobada'
-     GROUP BY c.id, c.nombre
-     ORDER BY c.nombre`
+    FROM categorias c
+    LEFT JOIN recetas r ON r.categoria_id = c.id AND r.estado = 'aprobada'
+    GROUP BY c.id, c.nombre
+    ORDER BY c.nombre`
   )
   return categorias.filter((c) => Number(c.total) > 0)
 }
@@ -24,12 +24,12 @@ router.get('/index', async (req, res) => {
     const [recetas] = await pool.query(
       `SELECT r.id, r.titulo, r.descripcion, r.foto, u.nombre AS autor,
               c.id AS categoria_id, c.nombre AS categoria
-       FROM recetas r
-       JOIN usuarios u ON u.id = r.usuario_id
-       LEFT JOIN categorias c ON c.id = r.categoria_id
-       WHERE r.estado = 'aprobada'
-       ORDER BY r.creado_en DESC
-       LIMIT 6`
+      FROM recetas r
+      JOIN usuarios u ON u.id = r.usuario_id
+      LEFT JOIN categorias c ON c.id = r.categoria_id
+      WHERE r.estado = 'aprobada'
+      ORDER BY r.creado_en DESC
+      LIMIT 8`
     )
     const categorias = await cargarCategoriasConRecetas()
     res.render('index', { title_index: 'Index', recetas, categorias })
@@ -56,11 +56,11 @@ router.get('/recetas', async (req, res) => {
     const [recetas] = await pool.query(
       `SELECT r.id, r.titulo, r.descripcion, r.foto, u.nombre AS autor,
               c.id AS categoria_id, c.nombre AS categoria
-       FROM recetas r
-       JOIN usuarios u ON u.id = r.usuario_id
-       LEFT JOIN categorias c ON c.id = r.categoria_id
-       WHERE r.estado = 'aprobada' ${filtro}
-       ORDER BY r.creado_en DESC`,
+      FROM recetas r
+      JOIN usuarios u ON u.id = r.usuario_id
+      LEFT JOIN categorias c ON c.id = r.categoria_id
+      WHERE r.estado = 'aprobada' ${filtro}
+      ORDER BY r.creado_en DESC`,
       parametros
     )
 
@@ -83,10 +83,10 @@ router.get('/detalle/:id', async (req, res) => {
   try {
     const [filas] = await pool.query(
       `SELECT r.*, u.nombre AS autor, c.nombre AS categoria
-       FROM recetas r
-       JOIN usuarios u ON u.id = r.usuario_id
-       LEFT JOIN categorias c ON c.id = r.categoria_id
-       WHERE r.id = ?`,
+      FROM recetas r
+      JOIN usuarios u ON u.id = r.usuario_id
+      LEFT JOIN categorias c ON c.id = r.categoria_id
+      WHERE r.id = ?`,
       [req.params.id]
     )
 
