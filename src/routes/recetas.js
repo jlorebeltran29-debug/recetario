@@ -27,7 +27,7 @@ const upload = multer({
             cb(null, nombre);
         }
     }),
-    limits: { fileSize: 3 * 1024 * 1024 }, // 3 MB
+    limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB
     fileFilter: (req, file, cb) => {
         if (!tiposPermitidos[file.mimetype]) {
             return cb(new Error('Solo se permiten fotos JPG, PNG o WEBP'));
@@ -76,7 +76,7 @@ router.post('/subir', requiereLogin, (req, res) => {
 
         if (err) {
             const mensaje = err.code === 'LIMIT_FILE_SIZE'
-                ? 'La foto no puede pesar más de 3 MB'
+                ? 'La foto no puede pesar más de 5 MB'
                 : err.message;
             return res.render('subir', { mensaje, exito: false, categorias });
         }
